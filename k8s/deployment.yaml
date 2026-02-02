@@ -1,0 +1,76 @@
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: observability
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: contextcore-fox
+  namespace: observability
+  labels:
+    app: contextcore-fox
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: contextcore-fox
+  template:
+    metadata:
+      labels:
+        app: contextcore-fox
+    spec:
+      containers:
+        - name: contextcore-fox
+          image: contextcore-fox:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
+              name: http
+          env:
+            - name: CONTEXTCORE_FOX_PORT
+              value: "8080"
+            - name: CONTEXTCORE_FOX_HOST
+              value: "0.0.0.0"
+            - name: CONTEXTCORE_FOX_OTEL_ENDPOINT
+              value: "alloy.observability.svc.cluster.local:4317"
+            - name: CONTEXTCORE_FOX_CONTEXTCORE_ENABLED
+              value: "true"
+            - name: CONTEXTCORE_FOX_LOG_LEVEL
+              value: "INFO"
+          resources:
+            limits:
+              cpu: 200m
+              memory: 256Mi
+            requests:
+              cpu: 50m
+              memory: 128Mi
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 30
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: contextcore-fox
+  namespace: observability
+  labels:
+    app: contextcore-fox
+spec:
+  type: ClusterIP
+  ports:
+    - port: 8080
+      targetPort: 8080
+      name: http
+  selector:
+    app: contextcore-fox
