@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Fox (Waagosh) - Alert-driven automation for ContextCore"
 readme = "README.md"
 license = {text = "Equitable Use License v1.0"}
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 authors = [
     {name = "ContextCore Contributors"}
 ]
@@ -13,8 +13,9 @@ classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: System :: Monitoring",
 ]
 
@@ -56,12 +57,12 @@ packages = ["src/contextcore_fox"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py311"
+target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "N", "W"]
 
 [tool.mypy]
-python_version = "3.11"
+python_version = "3.12"
 warn_return_any = true
 warn_unused_configs = true
